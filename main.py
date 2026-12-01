@@ -109,11 +109,13 @@ def handle_packet(pkt):
         rssi = None
         freq = None
         if pkt.haslayer(RadioTap):
-            rssi = getattr(pkt.getlayer(RadioTap), "dBm_AntSignal", None)
+            rt = pkt.getlayer(RadioTap)
+
+            rssi = getattr(rt, "dBm_AntSignal", None)
             freq = getattr(rt, "ChannelFrequency", None)
 
         if mac not in probe_record_dict:
-            add_probe_record(mac, oui_vendor, get_capabilities(pkt), frequency, first_seen=time)
+            add_probe_record(mac, oui_vendor, get_capabilities(pkt), freq, first_seen=time)
 
         update_probe_record(mac, ssid, rssi, seq_num, last_seen=time)
 
